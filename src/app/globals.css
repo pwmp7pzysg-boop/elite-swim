@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Elite Swim Club design system (shadcn/ui tokens).
+  One committed look: a night pool. Deep navy ground, cyan for every action,
+  sunny yellow only for the family reward. Geist for the interface, Fredoka for
+  big friendly headings and class times.
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fredoka), var(--font-geist-sans), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-geist-sans), ui-rounded, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-reward: var(--reward);
+  --color-reward-foreground: var(--reward-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root,
+.dark {
+  --background: hsl(222 84% 5%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222 62% 9%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222 70% 7%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(192 91% 56%);
+  --primary-foreground: hsl(222 60% 10%);
+  --secondary: hsl(217 33% 17%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217 33% 17%);
+  --muted-foreground: hsl(215 22% 70%);
+  --accent: hsl(217 33% 20%);
+  --accent-foreground: hsl(210 40% 98%);
+  --destructive: hsl(350 89% 66%);
+  --success: hsl(152 68% 55%);
+  --warning: hsl(33 100% 64%);
+  --reward: hsl(47 100% 65%);
+  --reward-foreground: hsl(40 100% 11%);
+  --border: hsl(217 33% 19%);
+  --input: hsl(217 33% 26%);
+  --ring: hsl(192 91% 56%);
+  --radius: 0.75rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(120% 55% at 50% -10%, hsl(212 80% 22%) 0%, transparent 60%),
+      radial-gradient(80% 50% at 100% 100%, hsl(214 75% 14%) 0%, transparent 70%);
+    background-attachment: fixed;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* floating bubbles behind the page */
+  .bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bubbles span {
+    position: absolute; bottom: -60px; border-radius: 9999px;
+    border: 1px solid hsl(195 90% 80% / 0.25);
+    background: radial-gradient(circle at 30% 30%, hsl(0 0% 100% / 0.5), hsl(195 90% 70% / 0.1) 45%, transparent 72%);
+    animation: elite-rise linear infinite;
+  }
+  .burst {
+    position: fixed; z-index: 60; pointer-events: none; border-radius: 9999px;
+    border: 2px solid hsl(0 0% 100% / 0.85);
+    background: radial-gradient(circle at 30% 30%, #fff, hsl(192 91% 56% / 0.3));
+    animation: elite-burst 0.9s ease-out forwards;
+  }
+  .shake { animation: elite-shake 0.4s; }
+  .pop { animation: elite-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes elite-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(14px, -55vh); }
+  100% { transform: translate(-10px, -115vh); opacity: 0; }
+}
+@keyframes elite-burst { to { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
+@keyframes elite-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes elite-pop { 0% { transform: scale(0.88); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .bubbles { display: none; }
+}
